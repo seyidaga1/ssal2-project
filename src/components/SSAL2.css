@@ -1,0 +1,385 @@
+/* SSAL2Website.css */
+
+/* General Styles */
+.ssal2-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation */
+.ssal2-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.ssal2-nav.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  padding: 15px 50px;
+}
+
+.ssal2-logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1a4d8f;
+  letter-spacing: 2px;
+}
+
+.ssal2-nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ssal2-nav-link {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 0;
+}
+
+.ssal2-nav.scrolled .ssal2-nav-link {
+  color: #1a4d8f;
+}
+
+.ssal2-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #c73e3a;
+  transition: width 0.3s ease;
+}
+
+.ssal2-nav-link:hover::after {
+  width: 100%;
+}
+
+.ssal2-nav-link:hover {
+  color: #c73e3a !important;
+}
+
+/* Hero Section */
+.ssal2-hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ssal2-hero-bg {
+  position: absolute;
+  top: 0;   
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../assets/images/logo.jpeg");
+  background-size: cover;
+  background-position: center;
+  /* transition: transform 0.5s ease; */
+}
+
+.ssal2-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(26, 77, 143, 0.7) 0%, rgba(199, 62, 58, 0.5) 100%);
+}
+
+.ssal2-hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: white;
+  max-width: 900px;
+  padding: 0 20px;
+  animation: fadeInUp 1s ease;
+}
+
+.ssal2-hero-title {
+  font-size: 72px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: 3px;
+}
+
+.ssal2-hero-subtitle {
+  font-size: 24px;
+  margin-bottom: 40px;
+  font-weight: 300;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+.ssal2-cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.ssal2-btn {
+  padding: 18px 45px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.ssal2-btn-primary {
+  background: linear-gradient(135deg, #c73e3a 0%, #e74c3c 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(199, 62, 58, 0.4);
+}
+
+.ssal2-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(199, 62, 58, 0.6);
+}
+
+.ssal2-btn-secondary {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+.ssal2-btn-secondary:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Services Section */
+.ssal2-services {
+  padding: 120px 50px;
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.ssal2-section-title {
+  text-align: center;
+  font-size: 48px;
+  color: #1a4d8f;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.ssal2-section-subtitle {
+  text-align: center;
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 60px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ssal2-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.ssal2-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.ssal2-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.ssal2-card-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.ssal2-card-title {
+  font-size: 26px;
+  color: #1a4d8f;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.ssal2-card-text {
+  color: #666;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* Stats Section */
+.ssal2-stats {
+  padding: 80px 50px;
+  background: linear-gradient(135deg, #1a4d8f 0%, #2980b9 100%);
+  color: white;
+}
+
+.ssal2-stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ssal2-stat-number {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ssal2-stat-label {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* About Section */
+.ssal2-about {
+  padding: 120px 50px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.ssal2-about-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ssal2-about-text {
+  font-size: 20px;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* Contact Section */
+.ssal2-contact {
+  padding: 120px 50px;
+  background: #f8f9fa;
+}
+
+.ssal2-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 40px auto 0;
+}
+
+.ssal2-contact-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.ssal2-contact-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.ssal2-contact-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1a4d8f;
+  margin-bottom: 10px;
+}
+
+.ssal2-contact-info {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Footer */
+.ssal2-footer {
+  background: #1a1a1a;
+  color: white;
+  padding: 50px;
+  text-align: center;
+}
+
+.ssal2-footer-text {
+  opacity: 0.8;
+  font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ssal2-hero-title {
+    font-size: 42px !important;
+  }
+  
+  .ssal2-hero-subtitle {
+    font-size: 18px !important;
+  }
+
+  .ssal2-nav {
+    padding: 15px 20px;
+  }
+
+  .ssal2-nav-links {
+    gap: 20px;
+  }
+
+  .ssal2-section-title {
+    font-size: 36px;
+  }
+
+  .ssal2-services,
+  .ssal2-about,
+  .ssal2-contact {
+    padding: 60px 20px;
+  }
+}
